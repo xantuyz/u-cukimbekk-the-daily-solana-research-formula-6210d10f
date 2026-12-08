@@ -26,6 +26,11 @@ def main() -> None:
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     data = ENTRY_TEXT.encode("utf-8")
+    if not 1 <= len(data) <= 600:
+        raise SystemExit(
+            f"ENTRY_TEXT is {len(data)} bytes; "
+            "competition gate requires 1-600 bytes."
+        )
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
     try:
         os.fchmod(fd, 0o644)
